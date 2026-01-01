@@ -2,7 +2,7 @@
 - [[Getting Started|Getting-Started]]
 - [[Configuration]]
 - [[Features]]
-- [[Deployment]]
+- [[User Guide|User-Guide]]
 - [[API Reference|API-Reference]]
 - [[Best Practices|Best-Practices]]
 - [[Advanced Usage|Advanced-Usage]]
