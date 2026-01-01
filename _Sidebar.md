@@ -1,4 +1,4 @@
-- [[Home|README]]
+- [[Home|Home]]
 - [[Getting Started|Getting-Started]]
 - [[Configuration]]
 - [[Features]]
