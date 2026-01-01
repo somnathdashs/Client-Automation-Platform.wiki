@@ -12,7 +12,6 @@ This application uses local JSON files (`data/`) to store client information. Ve
 ### Deployment Steps
 
 1. **Install Vercel CLI (Optional)**
-   If you want to deploy from command line:
    ```bash
    npm i -g vercel
    ```
@@ -25,34 +24,24 @@ This application uses local JSON files (`data/`) to store client information. Ve
 3. **Deploying**
 
    **Option A: Via GitHub (Recommended)**
-   1. Push your code to a GitHub repository.
+   1. Push your code to a GitHub repository. **Ensure `settings.json` is committed** with your configuration.
+      > **Security Note:** If your repo is public, anyone can see your keys in `settings.json`. For public repos, consider using a private fork or switching back to environment variables in the code.
    2. Log in to [Vercel Dashboard](https://vercel.com/dashboard).
-   3. Click **"Add New..."** -> **"Project"**.
-   4. Import your repository.
-   5. In **Environment Variables**, add:
-      - `GEMINI_API_KEY`: Your key
-      - `SERPAPI_KEY`: Your key
-      - `SMTP_USER`: Your email
-      - `SMTP_PASS`: Your app password
-      - *Add all other sensitive settings here*
-   6. Click **Deploy**.
+   3. Add New Project and import your repository.
+   4. Click **Deploy**.
 
    **Option B: Via CLI**
    Run the deploy command in your project root:
    ```bash
    vercel
    ```
-   Follow the prompts to link and deploy your project.
 
-### Configuration on Vercel
-Since `settings.json` is gitignored, you should use **Environment Variables** for secrets. 
+### ⚠️ Important: Read-Only Settings on Vercel
+Because Vercel is serverless, the filesystem is **read-only** (or resets frequently).
+- You **CAN** change settings in the Web UI, but they **will reset** to the values in your committed `settings.json` whenever the server restarts (which happens often).
+- **Permanently updating settings:** You must update your local `settings.json`, commit, and push the changes.
 
-You may need to update `src/config.js` to prioritize environment variables over `settings.json` if you haven't already, or ensure `settings.json` is generated during build (not recommended for secrets).
-
-**Recommended env variables:**
-- `GEMINI_API_KEY`
-- `SERPAPI_KEY`
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`
+---
 
 ---
 
